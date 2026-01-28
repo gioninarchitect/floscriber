@@ -1,0 +1,7 @@
+{
+  "name": "FloScriber",
+  "description": "An application that transcribes audio from your microphone in real-time and then formats the transcript into a presentable document for the deaf community.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

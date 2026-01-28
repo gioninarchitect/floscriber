@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing | FloScriber</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Yoco SDK -->
+    <script src="https://js.yoco.com/sdk/v1/yoco-sdk-web.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-white selection:bg-teal-500">
+    
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="landing.html" class="flex items-center gap-2">
+                     <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-400 to-purple-600 flex items-center justify-center">
+                        <i class="fa-solid fa-wave-square text-white text-sm"></i>
+                    </div>
+                    <span class="font-bold text-xl">FloScriber</span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="landing.html" class="hover:text-teal-400 transition-colors">Home</a>
+                    <a href="features.html" class="hover:text-teal-400 transition-colors">Features</a>
+                    <a href="pricing.html" class="text-teal-400 font-bold">Pricing</a>
+                    <a href="login.html" class="hover:text-teal-400 transition-colors">Log In</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-32 pb-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Simple, Transparent Pricing</h1>
+            <p class="text-gray-400 text-xl">Choose the plan that fits your ministry or organization.</p>
+        </div>
+
+        <!-- Pricing Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            
+            <!-- Free Tier -->
+            <div class="glass-card p-8 rounded-3xl flex flex-col">
+                <h3 class="text-xl font-bold mb-2">Starter</h3>
+                <div class="text-4xl font-bold mb-6">R0 <span class="text-base font-normal text-gray-500">/mo</span></div>
+                <ul class="space-y-4 mb-8 flex-grow text-gray-300">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> 10 Minutes / month</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> 1 Language</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Basic Export</li>
+                </ul>
+                <a href="/app" class="block w-full text-center py-3 rounded-lg border border-gray-600 hover:bg-gray-800 transition-colors font-bold">Try for Free</a>
+            </div>
+
+            <!-- Pro Tier (Highlighted) -->
+            <div class="p-8 rounded-3xl flex flex-col bg-gradient-to-b from-teal-900 to-gray-900 border border-teal-500 relative transform md:-translate-y-4 shadow-2xl">
+                <div class="absolute top-0 right-0 bg-teal-500 text-black text-xs font-bold px-3 py-1 rounded-bl-xl rounded-tr-xl">POPULAR</div>
+                <h3 class="text-xl font-bold mb-2">Pro Ministry</h3>
+                <div class="text-4xl font-bold mb-6">R199 <span class="text-base font-normal text-gray-400">/mo</span></div>
+                <ul class="space-y-4 mb-8 flex-grow text-white">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-400"></i> Unlimited Transcription</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-400"></i> Turbo Mode (11 Langs)</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-400"></i> AI Cover Art</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-teal-400"></i> Priority Support</li>
+                </ul>
+                <button onclick="openCheckout(19900)" class="block w-full text-center py-3 rounded-lg bg-teal-500 hover:bg-teal-400 text-black font-bold transition-colors">
+                    Subscribe Now
+                </button>
+            </div>
+
+            <!-- Enterprise -->
+            <div class="glass-card p-8 rounded-3xl flex flex-col">
+                <h3 class="text-xl font-bold mb-2">Organization</h3>
+                <div class="text-4xl font-bold mb-6">R999 <span class="text-base font-normal text-gray-500">/mo</span></div>
+                <ul class="space-y-4 mb-8 flex-grow text-gray-300">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> 10 User Seats</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Central Dashboard</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> API Access</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-400"></i> Custom Branding</li>
+                </ul>
+                <button onclick="openCheckout(99900)" class="block w-full text-center py-3 rounded-lg bg-white text-gray-900 hover:bg-gray-200 font-bold transition-colors">
+                    Contact Sales
+                </button>
+            </div>
+        </div>
+
+        <!-- Payment Modal (Hidden by default) -->
+        <div id="payment-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm">
+            <div class="bg-white rounded-xl p-8 max-w-md w-full relative">
+                <button onclick="closeCheckout()" class="absolute top-4 right-4 text-gray-500 hover:text-black">
+                    <i class="fa-solid fa-times text-xl"></i>
+                </button>
+                
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
+                    <img src="https://assets.website-files.com/5d556af3fe21d65f602dca06/5d556af3fe21d61d152dca6e_Yoco-Logo-Blue.svg" alt="Yoco" class="h-6">
+                    Secure Checkout
+                </h2>
+                
+                <p class="text-gray-600 mb-6 text-sm">You are in Sandbox Mode. No real money will be charged.</p>
+
+                <!-- Yoco Form Container -->
+                <form id="payment-form" class="space-y-4">
+                     <div id="card-frame" class="border border-gray-300 rounded p-3 h-12 mb-4">
+                        <!-- Yoco SDK mounts here -->
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-lock"></i> Pay Securely
+                    </button>
+                </form>
+                
+                <div id="payment-success" class="hidden text-center text-green-600 font-bold mt-4">
+                    <i class="fa-solid fa-circle-check text-3xl mb-2"></i>
+                    <p>Payment Successful! Redirecting...</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const yoco = new window.YocoSDK({
+            publicKey: 'pk_test_ed3c54a6gOol69QA97d7' // Standard Yoco Test Key
+        });
+
+        const modal = document.getElementById('payment-modal');
+        const form = document.getElementById('payment-form');
+        const successMsg = document.getElementById('payment-success');
+        let amountInCents = 0;
+
+        // Initialize Yoco Inline
+        const inline = yoco.inline({
+            layout: 'basic',
+            amountInCents: 19900,
+            currency: 'ZAR'
+        });
+        inline.mount('#card-frame');
+
+        function openCheckout(amount) {
+            amountInCents = amount;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckout() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            inline.createToken().then(function(result) {
+                if (result.error) {
+                    const errorMessage = result.error.message;
+                    alert("Payment Error: " + errorMessage);
+                } else {
+                    const token = result.id;
+                    // In a real app, send 'token' to backend.
+                    // Here we simulate success.
+                    console.log("Yoco Token:", token);
+                    
+                    form.classList.add('hidden');
+                    successMsg.classList.remove('hidden');
+                    successMsg.classList.add('block');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 2000);
+                }
+            }).catch(function(err) {
+                alert("An unexpected error occurred: " + err);
+            });
+        });
+    </script>
+</body>
+</html>

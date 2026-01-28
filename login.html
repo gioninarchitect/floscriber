@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In | FloScriber</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(17, 24, 39, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-950 text-white h-screen overflow-hidden flex items-center justify-center relative">
+    
+    <!-- Background Animation -->
+    <div class="absolute inset-0 z-0">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-teal-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+    </div>
+
+    <!-- Login Container -->
+    <div class="relative z-10 w-full max-w-md p-6">
+        <div class="glass-card rounded-3xl p-10 shadow-2xl">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-teal-400 to-purple-600 mb-4">
+                     <i class="fa-solid fa-wave-square text-white"></i>
+                </div>
+                <h2 class="text-2xl font-bold">Welcome Back</h2>
+                <p class="text-gray-400 text-sm">Sign in to access your dashboard</p>
+            </div>
+
+            <form onsubmit="event.preventDefault(); window.location.href='dashboard.html';" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Email Address</label>
+                    <input type="email" required placeholder="name@church.co.za" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Password</label>
+                    <input type="password" required placeholder="••••••••" class="w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition-all">
+                </div>
+
+                <div class="flex items-center justify-between text-sm">
+                    <label class="flex items-center gap-2 text-gray-400 cursor-pointer">
+                        <input type="checkbox" class="rounded bg-gray-800 border-gray-700 text-teal-500 focus:ring-teal-500">
+                        Remember me
+                    </label>
+                    <a href="#" class="text-teal-400 hover:text-teal-300">Forgot password?</a>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-teal-500 to-purple-600 hover:from-teal-400 hover:to-purple-500 text-white font-bold py-3 rounded-lg shadow-lg hover:shadow-teal-500/20 transition-all transform hover:-translate-y-0.5">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="mt-8 text-center text-sm text-gray-400">
+                Don't have an account? <a href="pricing.html" class="text-teal-400 font-bold hover:underline">Get Started</a>
+            </div>
+            
+             <div class="mt-8 text-center">
+                 <a href="landing.html" class="text-xs text-gray-500 hover:text-gray-300"><i class="fa-solid fa-arrow-left mr-1"></i> Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
